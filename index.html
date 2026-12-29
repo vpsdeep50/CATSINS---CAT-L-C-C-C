@@ -984,7 +984,7 @@
     function defaultState() {
       return {
         gold: 2500, tickets: 10, maxStage: 1, currentStage: 1, pity: 0, soundOn: true, autoBattle: false,
-        rates: { common: 48, rare: 28, epic: 14, legendary: 6.5, mythic: 2.5, divine: 1 },
+        rates: { common: 78, rare: 17, epic: 4.5, legendary: 0.45, mythic: 0.05, divine: 0.005 },
         owned: {
           cheems:     { level: 1, stars: 1, copies: 2 },
           mage_cat:   { level: 5, stars: 2, copies: 1 },
@@ -1370,12 +1370,12 @@
 
     // ==================== SUMMON ====================
     function renderSummon() {
-      document.getElementById('pityText').textContent = `${state.pity} / 30`;
-      document.getElementById('pityFill').style.width = `${Math.min(100, (state.pity / 30) * 100)}%`;
+      document.getElementById('pityText').textContent = `${state.pity} / 80`;
+      document.getElementById('pityFill').style.width = `${Math.min(100, (state.pity / 80) * 100)}%`;
     }
 
     function rollRarity(forceTop = false) {
-      if (forceTop) return Math.random() < 0.35 ? 'divine' : 'mythic';
+      if (forceTop) return Math.random() < 0.01 ? 'divine' : 'mythic';
       const r = state.rates;
       const sum = RAR_ORDER.reduce((a, k) => a + Number(r[k] || 0), 0) || 100;
       let pick = Math.random() * sum;
@@ -1390,7 +1390,7 @@
       const pulled = [];
       for (let i = 0; i < n; i++) {
         state.pity++;
-        const rar = rollRarity(state.pity >= 30);
+        const rar = rollRarity(state.pity >= 80);
         if (rar === 'mythic' || rar === 'divine') state.pity = 0;
         const pool = HEROES.filter(h => h.rarity === rar);
         const h = pool[Math.floor(Math.random() * pool.length)];
@@ -1414,7 +1414,7 @@
     function openRatesModal() {
       openModal(`<div>
         <h2 class="outline-text" style="text-align:center;margin:0 0 10px;">BẢNG TỈ LỆ TRIỆU HỒI</h2>
-        <p style="text-align:center">Bảo hiểm lượt 30: Thần Thoại 65% / Tối Thượng 35%</p>
+        <p style="text-align:center">Bảo hiểm lượt 80: Thần Thoại 99% / Tối Thượng 1%</p>
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
           ${RAR_ORDER.map(r => `<div style="display:flex;justify-content:space-between;background:#121621;padding:8px 14px;border-radius:12px;border:2px solid #000;"><span class="rar-pill" style="background:${RAR_META[r].color};color:#111;">${RAR_META[r].label}</span><b>${state.rates[r]}%</b></div>`).join('')}
         </div>
